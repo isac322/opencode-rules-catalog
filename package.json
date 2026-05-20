@@ -1,0 +1,8 @@
+{
+  "name": "opencode-rules-catalog",
+  "type": "module",
+  "main": "index.ts",
+  "peerDependencies": {
+    "@opencode-ai/plugin": "*"
+  }
+}
