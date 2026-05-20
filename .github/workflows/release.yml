@@ -1,0 +1,123 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: true
+
+      - name: Detect version change
+        id: version
+        run: |
+          set -euo pipefail
+          current="$(jq -r .version package.json)"
+          previous=""
+          if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            previous="$(git show HEAD~1:package.json 2>/dev/null | jq -r .version 2>/dev/null || echo "")"
+          fi
+          echo "current=$current"
+          echo "previous=$previous"
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          echo "tag=v$current" >> "$GITHUB_OUTPUT"
+          if [ -z "$previous" ] || [ "$current" != "$previous" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check tag existence
+        if: steps.version.outputs.changed == 'true'
+        id: tagcheck
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --tags origin "refs/tags/${{ steps.version.outputs.tag }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Skip notice
+        if: steps.version.outputs.changed != 'true' || steps.tagcheck.outputs.exists == 'true'
+        run: |
+          echo "::notice title=Release skipped::version current='${{ steps.version.outputs.current }}' previous='${{ steps.version.outputs.previous }}' tag_exists='${{ steps.tagcheck.outputs.exists }}'"
+
+      - name: Setup Bun
+        if: steps.version.outputs.changed == 'true' && steps.tagcheck.outputs.exists != 'true'
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        if: steps.version.outputs.changed == 'true' && steps.tagcheck.outputs.exists != 'true'
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        if: steps.version.outputs.changed == 'true' && steps.tagcheck.outputs.exists != 'true'
+        run: bun run typecheck
+
+      - name: Test
+        if: steps.version.outputs.changed == 'true' && steps.tagcheck.outputs.exists != 'true'
+        run: bun run test
+
+      - name: Build
+        if: steps.version.outputs.changed == 'true' && steps.tagcheck.outputs.exists != 'true'
+        run: bun run build
+
+      - name: Verify build artifact
+        if: steps.version.outputs.changed == 'true' && steps.tagcheck.outputs.exists != 'true'
+        run: |
+          test -f dist/index.js
+          test -d dist/src
+          node -e "import('./dist/index.js').then(m => m.default({client:null, app:null, \$:null, directory:process.cwd()})).then(h => { const keys = Object.keys(h).sort().join(','); if (keys !== 'chat.params,experimental.chat.system.transform,tool.execute.before') { console.error('unexpected keys: ' + keys); process.exit(1); } console.log('ok'); })"
+
+      - name: Setup Node for npm publish
+        if: steps.version.outputs.changed == 'true' && steps.tagcheck.outputs.exists != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org/'
+
+      - name: Publish to npm
+        if: steps.version.outputs.changed == 'true' && steps.tagcheck.outputs.exists != 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public --provenance
+
+      - name: Create and push git tag
+        if: steps.version.outputs.changed == 'true' && steps.tagcheck.outputs.exists != 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "${{ steps.version.outputs.tag }}" -m "Release ${{ steps.version.outputs.tag }}"
+          git push origin "${{ steps.version.outputs.tag }}"
+
+      - name: Create GitHub Release
+        if: steps.version.outputs.changed == 'true' && steps.tagcheck.outputs.exists != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: ${{ steps.version.outputs.tag }}
+          generate_release_notes: true
+          draft: false
+          prerelease: false
