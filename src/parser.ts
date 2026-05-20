@@ -1,4 +1,4 @@
-import type { RuleMetadata } from './types.ts';
+import type { RuleMetadata } from './types.js';
 
 type ParsedKeyValue = {
   key: string;

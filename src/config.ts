@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import type { Config } from './types.ts'
+import type { Config } from './types.js'
 
 const CONFIG_FILE_URL = new URL('../opencode-rules-catalog.json', import.meta.url)
 

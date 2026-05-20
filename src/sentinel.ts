@@ -1,4 +1,4 @@
-import { SENTINEL_BEGIN, SENTINEL_END } from './types.ts'
+import { SENTINEL_BEGIN, SENTINEL_END } from './types.js'
 
 export function wrapWithSentinel(payload: string): string {
   return `${SENTINEL_BEGIN}\n${payload}\n${SENTINEL_END}`

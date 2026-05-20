@@ -1,6 +1,6 @@
 import path from 'node:path';
-import { matchAny } from './glob.ts';
-import type { Catalog, Config, RuleEntry } from './types.ts';
+import { matchAny } from './glob.js';
+import type { Catalog, Config, RuleEntry } from './types.js';
 
 export interface SelectionInput {
   catalog: Catalog;

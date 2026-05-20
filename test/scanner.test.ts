@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { scanRules } from '../src/scanner.ts';
+import { scanRules } from '../src/scanner.js';
 
 const tempRoots = new Set<string>();
 

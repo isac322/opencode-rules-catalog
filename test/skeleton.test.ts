@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import createPlugin from '../index.ts'
+import createPlugin from '../index.js'
 
 test('factory returns callable no-op hooks', async () => {
   const hooks = await createPlugin({ client: null, app: null, $: null, directory: '/tmp' })

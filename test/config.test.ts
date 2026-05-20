@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { loadConfig, DEFAULT_CONFIG } from '../src/config.ts'
+import { loadConfig, DEFAULT_CONFIG } from '../src/config.js'
 
 const CONFIG_PATH = fileURLToPath(new URL('../opencode-rules-catalog.json', import.meta.url))
 const ENV_KEYS = [

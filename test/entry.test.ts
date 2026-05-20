@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import createPlugin from '../index.ts'
+import createPlugin from '../index.js'
 
 const HOOK_KEYS = ['chat.params', 'experimental.chat.system.transform', 'tool.execute.before'] as const
 

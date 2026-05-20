@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { enforceBodies, enforceCatalog, truncateBody } from '../src/budget.ts';
-import type { Catalog, RuleEntry } from '../src/types.ts';
+import { enforceBodies, enforceCatalog, truncateBody } from '../src/budget.js';
+import type { Catalog, RuleEntry } from '../src/types.js';
 
 const KIB = 1024;
 const PER_RULE_CAP = 8 * KIB;

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import { SENTINEL_BEGIN, SENTINEL_END } from '../src/types.ts'
-import { containsSentinel, removeSentinelBlocks, wrapWithSentinel } from '../src/sentinel.ts'
+import { SENTINEL_BEGIN, SENTINEL_END } from '../src/types.js'
+import { containsSentinel, removeSentinelBlocks, wrapWithSentinel } from '../src/sentinel.js'
 
 test('wrapWithSentinel wraps payload with the shared markers', () => {
   expect(wrapWithSentinel('payload')).toBe(`${SENTINEL_BEGIN}\npayload\n${SENTINEL_END}`)

@@ -1,8 +1,50 @@
 {
   "name": "opencode-rules-catalog",
+  "version": "0.1.0",
   "type": "module",
-  "main": "index.ts",
+  "description": "OpenCode plugin that scans .claude/rules and injects a deterministic catalog plus selected rule bodies into the plan-agent system context.",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "swc index.ts src -d dist",
+    "typecheck": "tsgo --noEmit -p tsconfig.json",
+    "test": "bun test",
+    "verify": "bash verify.sh",
+    "prepublishOnly": "bun run typecheck && bun run test && bun run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isac322/opencode-rules-catalog.git"
+  },
+  "homepage": "https://github.com/isac322/opencode-rules-catalog#readme",
+  "bugs": {
+    "url": "https://github.com/isac322/opencode-rules-catalog/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "claude",
+    "claude-rules",
+    "catalog",
+    "system-prompt"
+  ],
+  "license": "MIT",
   "peerDependencies": {
     "@opencode-ai/plugin": "*"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "*",
+    "@swc/cli": "^0.8.1",
+    "@swc/core": "^1.15.33",
+    "@typescript/native-preview": "^7.0.0-dev.20260519.1",
+    "bun-types": "^1.3.14"
   }
 }

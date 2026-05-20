@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { parseFrontmatter } from '../src/parser.ts';
+import { parseFrontmatter } from '../src/parser.js';
 
 describe('parseFrontmatter', () => {
   test('returns empty metadata and original body when no frontmatter exists', () => {

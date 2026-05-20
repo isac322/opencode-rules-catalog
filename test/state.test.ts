@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { createStickyStore } from '../src/state.ts'
+import { createStickyStore } from '../src/state.js'
 
 test('bump adds rule ids to the sticky set', () => {
   const store = createStickyStore()

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { SENTINEL_BEGIN, SENTINEL_END } from '../src/types.ts';
-import type { Catalog, Config, RuleEntry, RuleMetadata, SessionState } from '../src/types.ts';
+import { SENTINEL_BEGIN, SENTINEL_END } from '../src/types.js';
+import type { Catalog, Config, RuleEntry, RuleMetadata, SessionState } from '../src/types.js';
 
 describe('types module', () => {
   test('exports the runtime sentinels', () => {

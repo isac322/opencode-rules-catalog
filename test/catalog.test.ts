@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import path from 'node:path';
-import { buildCatalog } from '../src/catalog.ts';
-import type { RawRuleFile } from '../src/scanner.ts';
+import { buildCatalog } from '../src/catalog.js';
+import type { RawRuleFile } from '../src/scanner.js';
 
 const PROJECT_ROOT = '/workspace/project';
 const HOME_DIR = '/home/user';

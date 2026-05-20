@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { createLogger } from '../src/logger.ts'
-import type { Config } from '../src/types.ts'
+import { createLogger } from '../src/logger.js'
+import type { Config } from '../src/types.js'
 
 function makeConfig(overrides: Partial<Config> = {}): Config {
   return {

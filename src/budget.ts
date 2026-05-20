@@ -1,4 +1,4 @@
-import type { Catalog, RuleEntry } from './types.ts';
+import type { Catalog, RuleEntry } from './types.js';
 
 const SUFFIX = ' …[truncated]';
 const SUFFIX_BYTES = Buffer.byteLength(SUFFIX, 'utf8');

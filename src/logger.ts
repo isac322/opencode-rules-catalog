@@ -1,5 +1,5 @@
 import { appendFileSync, readFileSync, statSync, writeFileSync } from 'node:fs'
-import type { Config } from './types.ts'
+import type { Config } from './types.js'
 
 export interface Logger {
   log(line: string): void

@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import createPlugin from '../index.ts'
-import { createAgentStash } from '../src/agent-stash.ts'
-import { createHooks, type HookDeps } from '../src/hooks.ts'
-import { createStickyStore } from '../src/state.ts'
-import type { Config } from '../src/types.ts'
+import createPlugin from '../index.js'
+import { createAgentStash } from '../src/agent-stash.js'
+import { createHooks, type HookDeps } from '../src/hooks.js'
+import { createStickyStore } from '../src/state.js'
+import type { Config } from '../src/types.js'
 
 const CONFIG_PATH = fileURLToPath(new URL('../opencode-rules-catalog.json', import.meta.url))
 const LOG_PATH = '/tmp/opencode-rules-catalog-disable-test.log'

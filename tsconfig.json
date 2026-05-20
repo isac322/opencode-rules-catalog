@@ -4,9 +4,10 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "strict": true,
-    "allowImportingTsExtensions": true,
-    "typeRoots": ["./types", "./node_modules/@types"],
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
     "types": ["bun-types"]
   },
-  "include": ["src", "test"]
+  "include": ["index.ts", "src", "test"]
 }

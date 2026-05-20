@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { createAgentStash, getEffectiveAgent, isPlanAgent } from '../src/agent-stash.ts'
+import { createAgentStash, getEffectiveAgent, isPlanAgent } from '../src/agent-stash.js'
 
 const config = {
   planAgents: ['Sisyphus', 'Hephaestus', 'Prometheus', 'Metis', 'Momus', 'Sisyphus-Junior'],

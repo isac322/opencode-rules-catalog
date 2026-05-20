@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import { enforceBodies } from '../src/budget.ts';
-import { selectRules } from '../src/selector.ts';
-import type { Config, RuleEntry } from '../src/types.ts';
+import { enforceBodies } from '../src/budget.js';
+import { selectRules } from '../src/selector.js';
+import type { Config, RuleEntry } from '../src/types.js';
 
 const DEFAULT_CONFIG: Config = {
   enabled: true,

@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test'
-import { createAgentStash } from '../src/agent-stash.ts'
-import { createHooks, type HookDeps } from '../src/hooks.ts'
-import type { SelectionInput } from '../src/selector.ts'
-import { createStickyStore } from '../src/state.ts'
-import { SENTINEL_BEGIN, SENTINEL_END } from '../src/types.ts'
-import type { Catalog, Config, RuleEntry } from '../src/types.ts'
+import { createAgentStash } from '../src/agent-stash.js'
+import { createHooks, type HookDeps } from '../src/hooks.js'
+import type { SelectionInput } from '../src/selector.js'
+import { createStickyStore } from '../src/state.js'
+import { SENTINEL_BEGIN, SENTINEL_END } from '../src/types.js'
+import type { Catalog, Config, RuleEntry } from '../src/types.js'
 
 const BASE_CONFIG: Config = {
   enabled: true,

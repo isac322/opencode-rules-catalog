@@ -1,9 +1,9 @@
-import { createAgentStash } from './src/agent-stash.ts'
-import { loadConfig } from './src/config.ts'
-import { createHooks } from './src/hooks.ts'
-import type { Hooks } from './src/hooks.ts'
-import { createLogger } from './src/logger.ts'
-import { createStickyStore } from './src/state.ts'
+import { createAgentStash } from './src/agent-stash.js'
+import { loadConfig } from './src/config.js'
+import { createHooks } from './src/hooks.js'
+import type { Hooks } from './src/hooks.js'
+import { createLogger } from './src/logger.js'
+import { createStickyStore } from './src/state.js'
 
 type HookWithOutput<Input, Output> = (input: Input, output: Output) => Promise<void> | void
 type CompatibleHook<Input, Output> = HookWithOutput<Input, Output> & ((input: unknown, output: unknown) => unknown)

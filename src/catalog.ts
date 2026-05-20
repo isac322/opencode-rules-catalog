@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { parseFrontmatter } from './parser.ts';
-import type { RawRuleFile } from './scanner.ts';
-import type { Catalog, RuleEntry, RuleMetadata } from './types.ts';
+import { parseFrontmatter } from './parser.js';
+import type { RawRuleFile } from './scanner.js';
+import type { Catalog, RuleEntry, RuleMetadata } from './types.js';
 
 const SCOPE_PRIORITY: Record<RawRuleFile['scope'], number> = {
   project: 0,

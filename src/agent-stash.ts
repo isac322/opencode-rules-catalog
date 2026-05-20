@@ -1,4 +1,4 @@
-import type { Config } from './types.ts'
+import type { Config } from './types.js'
 
 export interface AgentStash {
   set(sessionID: string, agent: string): void

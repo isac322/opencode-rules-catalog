@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { matchAny, matchGlob } from '../src/glob.ts';
+import { matchAny, matchGlob } from '../src/glob.js';
 
 describe('matchGlob', () => {
   test('*.ts matches TypeScript files in one path segment', () => {
